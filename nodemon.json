@@ -1,0 +1,6 @@
+{
+  "watch": ["backend"],
+  "ignore": ["frontend/**", "backend/uploads/**", "node_modules/**"],
+  "ext": "js,json",
+  "delay": "2500"
+}

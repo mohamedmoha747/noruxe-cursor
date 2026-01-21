@@ -1,0 +1,154 @@
+.order-confirmation-page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.confirmation-card {
+  max-width: 600px;
+  margin: 40px auto;
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #4caf50;
+  color: white;
+  font-size: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-weight: 700;
+}
+
+.confirmation-card h1 {
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 32px;
+}
+
+.order-id {
+  color: #666;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 20px;
+  color: white;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+.order-details {
+  text-align: left;
+  margin-top: 30px;
+}
+
+.detail-section {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #eee;
+}
+
+.detail-section:last-child {
+  border-bottom: none;
+}
+
+.detail-section h3 {
+  color: #333;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.detail-section p {
+  color: #666;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+}
+
+.item-name {
+  flex: 1;
+  font-weight: 600;
+  color: #333;
+}
+
+.item-quantity {
+  margin: 0 12px;
+  color: #666;
+}
+
+.item-price {
+  font-weight: 700;
+  color: #d32f2f;
+}
+
+.total-section {
+  background-color: #f5f5f5;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.total-amount {
+  font-size: 28px;
+  font-weight: 700;
+  color: #d32f2f;
+  margin-top: 8px;
+}
+
+.confirmation-actions {
+  margin-top: 30px;
+}
+
+.error-message {
+  text-align: center;
+  padding: 40px;
+}
+
+.error-message h2 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .confirmation-card {
+    padding: 24px;
+    margin: 20px;
+  }
+  
+  .success-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 36px;
+  }
+  
+  .confirmation-card h1 {
+    font-size: 24px;
+  }
+}
