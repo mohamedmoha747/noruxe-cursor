@@ -18,10 +18,14 @@ const AdminOrders = () => {
     
     // Connect to Socket.io for real-time updates
     // Backend Socket.io runs on port 5000 (same as API server)
-    const socketUrl = process.env.REACT_APP_API_URL?.replace('/api', '') || 'http://localhost:5000';
-    const socket = io(socketUrl, {
-      transports: ['websocket', 'polling']
-    });
+   const socketUrl =
+  process.env.REACT_APP_BACKEND_URL?.replace('/api', '') ||
+  'https://noruxe-cursor-1.onrender.com';
+
+const socket = io(socketUrl, {
+  transports: ['websocket', 'polling']
+});
+
     
     socket.on('newOrder', (newOrder) => {
       setOrders(prevOrders => [newOrder, ...prevOrders]);

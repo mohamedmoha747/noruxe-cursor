@@ -98,11 +98,13 @@ const AdminMenu = () => {
       category: item.category,
       isAvailable: item.isAvailable
     });
-    const baseUrl = process.env.REACT_APP_API_URL?.replace('/api', '') || 'http://localhost:5000';
-    setImagePreview(item.image ? `${baseUrl}${item.image}` : '');
-    setImageFile(null);
-    setShowModal(true);
-  };
+  const baseUrl =
+  process.env.REACT_APP_BACKEND_URL?.replace('/api', '') ||
+  'https://noruxe-cursor-1.onrender.com';
+
+setImagePreview(item.image ? `${baseUrl}${item.image}` : '');
+setImageFile(null);
+setShowModal(true);
 
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this menu item?')) {
@@ -186,12 +188,15 @@ const AdminMenu = () => {
             {menuItems.map(item => (
               <div key={item._id} className="menu-item-card">
                 <div className="menu-item-image">
-                  <img
-                    src={item.image 
-                      ? `${process.env.REACT_APP_API_URL?.replace('/api', '') || 'http://localhost:5000'}${item.image}` 
-                      : 'https://via.placeholder.com/300x200?text=No+Image'}
-                    alt={item.name}
-                  />
+                 <img
+  src={
+    item.image
+      ? `${process.env.REACT_APP_BACKEND_URL?.replace('/api', '') || 'https://noruxe-cursor-1.onrender.com'}${item.image}`
+      : 'https://via.placeholder.com/300x200?text=No+Image'
+  }
+  alt={item.name}
+/>
+
                   {!item.isAvailable && (
                     <div className="unavailable-badge">Unavailable</div>
                   )}

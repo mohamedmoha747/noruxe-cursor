@@ -17,12 +17,13 @@ const server = http.createServer(app);
 // CORS origin should allow connections FROM frontend (port 3000) TO backend (port 5000)
 const io = socketIo(server, {
   cors: {
-    origin: process.env.CLIENT_URL || "http://localhost:3000",
+    origin: process.env.CLIENT_URL,
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true
   },
-  transports: ['websocket', 'polling'] // Support both transports
+  transports: ['websocket', 'polling']
 });
+
 
 // Middleware
 app.use(cors());

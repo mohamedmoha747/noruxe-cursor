@@ -43,7 +43,10 @@ const MenuPage = () => {
       try {
         const response = await api.get('/banner');
         if (response.data?.bannerUrl) {
-          const baseUrl = process.env.REACT_APP_API_URL?.replace('/api', '') || 'http://localhost:5000';
+          const baseUrl =
+  process.env.REACT_APP_BACKEND_URL?.replace('/api', '') ||
+  'https://noruxe-cursor-1.onrender.com';
+
           setBannerImage(`${baseUrl}${response.data.bannerUrl}`);
         }
       } catch (error) {

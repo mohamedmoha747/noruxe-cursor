@@ -15,18 +15,22 @@ const AdminBanner = () => {
     fetchBanner();
   }, []);
 
-  const fetchBanner = async () => {
-    try {
-      const response = await api.get('/banner');
-      if (response.data.bannerUrl) {
-        const url = `http://localhost:5000${response.data.bannerUrl}`;
-        setBannerUrl(url);
-        setImagePreview(url);
-      }
-    } catch (error) {
-      console.error('Error fetching banner:', error);
+const fetchBanner = async () => {
+  try {
+    const response = await api.get('/banner');
+    if (response.data.bannerUrl) {
+      const baseUrl =
+        process.env.REACT_APP_BACKEND_URL ||
+        'https://noruxe-cursor-1.onrender.com';
+      const url = `${baseUrl}${response.data.bannerUrl}`;
+      setBannerUrl(url);
+      setImagePreview(url);
     }
-  };
+  } catch (error) {
+    console.error('Error fetching banner:', error);
+  }
+};
+
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
@@ -55,7 +59,7 @@ const AdminBanner = () => {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
 
-      setBannerUrl(`http://localhost:5000${response.data.bannerUrl}`);
+      setBannerUrl(`https://noruxe-cursor-1.onrender.com${response.data.bannerUrl}`);
       setImageFile(null);
       alert('Banner uploaded successfully');
     } catch (error) {
