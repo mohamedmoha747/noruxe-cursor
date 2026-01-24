@@ -10,8 +10,11 @@ const MenuItem = memo(({ item, onAddToCart }) => {
     if (item.image.startsWith('http')) {
       return item.image;
     }
-    const baseUrl = process.env.REACT_APP_API_URL?.replace('/api', '') || 'http://localhost:5000';
-    return `${baseUrl}${item.image}`;
+    // const baseUrl = process.env.REACT_APP_API_URL?.replace('/api', '') || 'http://localhost:5000';
+    // return `${baseUrl}${item.image}`;
+    const baseUrl = process.env.REACT_APP_BACKEND_URL;
+return `${baseUrl}${item.image}`;
+
   };
 
   const imageUrl = getImageUrl();
