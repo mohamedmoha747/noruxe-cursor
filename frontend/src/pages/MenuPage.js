@@ -50,7 +50,7 @@ const MenuPage = () => {
           setBannerImage(`${baseUrl}${response.data.bannerUrl}`);
         }
       } catch (error) {
-        console.error('Error fetching banner:', error);
+        console.error('Error fetching banners:', error);
         // Silently fail for banner
       }
     };
