@@ -45,7 +45,7 @@ const MenuPage = () => {
         if (response.data?.bannerUrl) {
           const baseUrl =
   process.env.REACT_APP_BACKEND_URL?.replace('/api', '') ||
-  'https://noruxe-cursor-1.onrender.com';
+  'https://noruxe-cursor-1.onrender.com'; 
 
           setBannerImage(`${baseUrl}${response.data.bannerUrl}`);
         }

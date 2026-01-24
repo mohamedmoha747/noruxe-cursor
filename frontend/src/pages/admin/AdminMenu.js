@@ -85,7 +85,7 @@ const AdminMenu = () => {
       setShowModal(false);
     } catch (error) {
       console.error('Error saving menu item:', error);
-      alert('Failed to save menu item');
+      alert('Failed to save menu items');
     }
   };
 
