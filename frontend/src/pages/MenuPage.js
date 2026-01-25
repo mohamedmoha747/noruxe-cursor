@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams,Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import MenuItem from '../components/MenuItem';
 import { getCartItemCount, addToCart } from '../utils/cart';
 import api from '../utils/api';
 import './MenuPage.css';
+
 
 const MenuPage = () => {
   const [searchParams] = useSearchParams();
@@ -115,7 +116,7 @@ const MenuPage = () => {
                 {menuItems.length === 0 && (
                   <div className="empty-menu-help">
                     <p>Menu is empty. Please contact admin to add menu items.</p>
-                    <p className="help-text">Admin can add items at: <a href="/admin/login">Admin Dashboard</a></p>
+                    <p className="help-text">Admin can add items at: <Link to="/admin/login">Admin Dashboard</></p>
                   </div>
                 )}
               </div>
