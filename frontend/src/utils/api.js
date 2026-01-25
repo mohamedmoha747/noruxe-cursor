@@ -11,7 +11,7 @@ const getApiUrl = () => {
   }
   // For local development
   if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-    return 'http://localhost:5000/api';
+    return 'https://noruxe-cursor-1.onrender.com//api';
   }
   // For production (Render or similar), use environment variable or construct URL
   // The backend should be on a separate service URL
