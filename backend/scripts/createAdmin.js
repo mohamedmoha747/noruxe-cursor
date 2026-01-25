@@ -62,8 +62,8 @@ async function createAdmin() {
     console.log(`\nLogin Credentials:`);
     console.log(`Email: ${email}`);
     console.log(`Password: ${password}`);
-    console.log(`\nYou can now login at: http://localhost:3000/admin/login`);
-
+    // console.log(`\nYou can now login at: http://localhost:3000/admin/login`);
+    console.log(`\nYou can now login at: ${clientUrl}/admin/login`);
     rl.close();
     process.exit(0);
   } catch (error) {

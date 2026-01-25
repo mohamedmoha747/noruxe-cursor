@@ -43,8 +43,11 @@ router.post('/', auth, async (req, res) => {
     }
 
     // Generate QR code URL
-    const baseUrl = process.env.CLIENT_URL || 'http://localhost:3000';
-    const menuUrl = `${baseUrl}/menu?table=${tableNumber}`;
+    // const baseUrl = process.env.CLIENT_URL || 'http://localhost:3000';
+    // const menuUrl = `${baseUrl}/menu?table=${tableNumber}`;
+ const baseUrl = window.location.origin;
+const menuUrl = `${baseUrl}/menu?table=${tableNumber}`;
+
 
     // Generate QR code as data URL
     const qrCodeDataUrl = await QRCode.toDataURL(menuUrl);
@@ -80,10 +83,10 @@ router.put('/:id', auth, async (req, res) => {
       }
 
       // Regenerate QR code with new table number
-      const baseUrl = process.env.CLIENT_URL || 'http://localhost:3000';
-      const menuUrl = `${baseUrl}/menu?table=${tableNumber}`;
-      const qrCodeDataUrl = await QRCode.toDataURL(menuUrl);
-      
+      const baseUrl = window.location.origin;
+const menuUrl = `${baseUrl}/menu?table=${tableNumber}`;
+const qrCodeDataUrl = await QRCode.toDataURL(menuUrl);
+
       table.tableNumber = tableNumber;
       table.qrCode = qrCodeDataUrl;
     }
@@ -107,9 +110,12 @@ router.post('/:id/regenerate-qr', auth, async (req, res) => {
       return res.status(404).json({ message: 'Table not found' });
     }
 
-    const baseUrl = process.env.CLIENT_URL || 'http://localhost:3000';
-    const menuUrl = `${baseUrl}/menu?table=${table.tableNumber}`;
-    const qrCodeDataUrl = await QRCode.toDataURL(menuUrl);
+    // const baseUrl = process.env.CLIENT_URL || 'http://localhost:3000';
+    // const menuUrl = `${baseUrl}/menu?table=${table.tableNumber}`;
+    // const qrCodeDataUrl = await QRCode.toDataURL(menuUrl);
+const baseUrl = window.location.origin;
+const menuUrl = `${baseUrl}/menu?table=${table.tableNumber}`;
+const qrCodeDataUrl = await QRCode.toDataURL(menuUrl);
 
     table.qrCode = qrCodeDataUrl;
     await table.save();

@@ -98,13 +98,14 @@ const AdminMenu = () => {
       category: item.category,
       isAvailable: item.isAvailable
     });
-  const baseUrl =
-  process.env.REACT_APP_BACKEND_URL?.replace('/api', '') ||
-  'https://noruxe-cursor-1.onrender.com';
+    const baseUrl =
+      process.env.REACT_APP_BACKEND_URL?.replace('/api', '') ||
+      'https://noruxe-cursor-1.onrender.com';
 
-setImagePreview(item.image ? `${baseUrl}${item.image}` : '');
-setImageFile(null);
-setShowModal(true);
+    setImagePreview(item.image ? `${baseUrl}${item.image}` : '');
+    setImageFile(null);
+    setShowModal(true);
+  };
 
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this menu item?')) {
