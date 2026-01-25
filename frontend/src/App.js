@@ -51,6 +51,7 @@ function App() {
             
             {/* Default Route */}
             <Route path="/" element={<Navigate to="/menu" replace />} />
+            <Route path="*" element={<Navigate to="/menu" replace />} />
           </Routes>
         </Suspense>
       </Router>
