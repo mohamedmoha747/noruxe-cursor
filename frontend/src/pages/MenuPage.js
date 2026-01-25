@@ -116,7 +116,10 @@ const MenuPage = () => {
                 {menuItems.length === 0 && (
                   <div className="empty-menu-help">
                     <p>Menu is empty. Please contact admin to add menu items.</p>
-                    <p className="help-text">Admin can add items at: <Link to="/admin/login">Admin Dashboard</></p>
+                    <p className="help-text">
+  Admin can add items at: <Link to="/admin/login">Admin Dashboard</Link>
+</p>
+
                   </div>
                 )}
               </div>
