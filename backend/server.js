@@ -26,7 +26,14 @@ const io = socketIo(server, {
 
 
 // Middleware
-app.use(cors());
+// Configure CORS to allow frontend access
+const corsOptions = {
+  origin: process.env.CLIENT_URL || 'http://localhost:3000',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  credentials: true,
+  allowedHeaders: ['Content-Type', 'Authorization']
+};
+app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -36,7 +43,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 // MongoDB Connection
 
 
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/norukkus', {
+mongoose.connect(process.env.MONGO_URI || process.env.MONGODB_URI || 'mongodb://localhost:27017/norukkus', {
   useNewUrlParser: true,
   useUnifiedTopology: true,
 })

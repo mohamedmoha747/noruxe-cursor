@@ -2,13 +2,27 @@ import axios from 'axios';
 
 // Get API URL from environment or use default
 const getApiUrl = () => {
+  // Check for both environment variable names for backwards compatibility
+  if (process.env.REACT_APP_BACKEND_URL) {
+    return process.env.REACT_APP_BACKEND_URL + '/api';
+  }
   if (process.env.REACT_APP_API_URL) {
     return process.env.REACT_APP_API_URL;
   }
-  // Auto-detect if running on same host
-  const hostname = window.location.hostname;
-  const port = hostname === 'localhost' ? '5000' : '';
-  return `${window.location.protocol}//${hostname}${port ? ':' + port : ''}/api`;
+  // For local development
+  if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+    return 'http://localhost:5000/api';
+  }
+  // For production (Render or similar), use environment variable or construct URL
+  // The backend should be on a separate service URL
+  if (window.location.hostname.includes('onrender.com')) {
+    // Replace 'frontend' with 'backend' in the URL if using standard Render naming
+    const backendUrl = window.location.hostname.replace('frontend', 'backend');
+    return `${window.location.protocol}//${backendUrl}/api`;
+  }
+  // Fallback for other deployments
+  const port = window.location.port ? ':' + window.location.port : '';
+  return `${window.location.protocol}//${window.location.hostname}${port}/api`;
 };
 
 const API_URL = getApiUrl();
