@@ -31,7 +31,10 @@ const io = socketIo(server, {
       process.env.CLIENT_URL,
       'https://noruxe-cursor-9.onrender.com',
       'https://noruxe-cursor.onrender.com',
+<<<<<<< HEAD
       'https://moha-iaiv.onrender.com',
+=======
+>>>>>>> aab4d725afcd167e79535d9c7a7242bd07ea4769
     ].filter(Boolean),
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true
@@ -42,7 +45,13 @@ const io = socketIo(server, {
 // Middleware
 // Configure CORS to allow frontend access
 const corsOptions = {
-  origin: process.env.CLIENT_URL || 'http://localhost:3000',
+  origin: [
+    'http://localhost:3000',
+    'http://localhost:5000',
+    process.env.CLIENT_URL,
+    'https://noruxe-cursor-9.onrender.com',
+    'https://noruxe-cursor.onrender.com',
+  ].filter(Boolean),
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   credentials: true,
   allowedHeaders: ['Content-Type', 'Authorization']

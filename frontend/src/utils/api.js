@@ -2,9 +2,9 @@ import axios from 'axios';
 
 // Get API URL from environment or use default
 const getApiUrl = () => {
-  // Check for both environment variable names for backwards compatibility
+  // For explicit backend URL environment variable (recommended for production)
   if (process.env.REACT_APP_BACKEND_URL) {
-    return process.env.REACT_APP_BACKEND_URL + '/api';
+    return process.env.REACT_APP_BACKEND_URL;
   }
   if (process.env.REACT_APP_API_URL) {
     return process.env.REACT_APP_API_URL;
@@ -13,12 +13,14 @@ const getApiUrl = () => {
   if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
     return 'https://noruxe-cursor-1.onrender.com//api';
   }
-  // For production (Render or similar), use environment variable or construct URL
-  // The backend should be on a separate service URL
+  // For production Render deployments - use explicit backend service URL
+  // This is the recommended approach as different services will have different URLs
+  console.warn('REACT_APP_BACKEND_URL not set. Using fallback URL.');
   if (window.location.hostname.includes('onrender.com')) {
-    // Replace 'frontend' with 'backend' in the URL if using standard Render naming
-    const backendUrl = window.location.hostname.replace('frontend', 'backend');
-    return `${window.location.protocol}//${backendUrl}/api`;
+    // For Render, you MUST set REACT_APP_BACKEND_URL to your backend service URL
+    // e.g., https://noruxe-cursor-1.onrender.com/api
+    console.warn('Please set REACT_APP_BACKEND_URL environment variable for Render deployment');
+    return 'https://noruxe-cursor-1.onrender.com/api';
   }
   // Fallback for other deployments
   const port = window.location.port ? ':' + window.location.port : '';
