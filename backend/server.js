@@ -17,7 +17,13 @@ const server = http.createServer(app);
 // CORS origin should allow connections FROM frontend (port 3000) TO backend (port 5000)
 const io = socketIo(server, {
   cors: {
-    origin: process.env.CLIENT_URL,
+    origin: [
+      'http://localhost:3000',
+      'http://localhost:5000',
+      process.env.CLIENT_URL,
+      'https://noruxe-cursor-9.onrender.com',
+      'https://noruxe-cursor.onrender.com',
+    ].filter(Boolean),
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true
   },
@@ -28,7 +34,13 @@ const io = socketIo(server, {
 // Middleware
 // Configure CORS to allow frontend access
 const corsOptions = {
-  origin: process.env.CLIENT_URL || 'http://localhost:3000',
+  origin: [
+    'http://localhost:3000',
+    'http://localhost:5000',
+    process.env.CLIENT_URL,
+    'https://noruxe-cursor-9.onrender.com',
+    'https://noruxe-cursor.onrender.com',
+  ].filter(Boolean),
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   credentials: true,
   allowedHeaders: ['Content-Type', 'Authorization']
